@@ -1,0 +1,4 @@
+// The Orbis mark, drawn from exact arcs, and the wordmark next to it.
+export const half = 'M538.6 820.2A400 400 0 1 1 724.8 149.2L882.4 306.6A177.3 177.3 0 0 1 882.4 557.4L599.5 274.5A222.7 222.7 0 1 0 284.5 589.5L442 747A445.4 445.4 0 0 0 538.6 820.2Z';
+const stops = list => list.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('');
+export const mark = id => `<defs><linearGradient id="${id}a" gradientUnits="userSpaceOnUse" x1="42" y1="0" x2="935" y2="0">${stops([[0, '#B80F3C'], [0.45, '#A01850'], [0.75, '#7027A0'], [1, '#4438CC']])}</linearGradient><linearGradient id="${id}b" gradientUnits="userSpaceOnUse" x1="264" y1="0" x2="1157" y2="0">${stops([[0, '#7A2890'], [0.3, '#5634BC'], [0.55, '#3843DC'], [0.85, '#1A58FF'], [1, '#1A5CFF']])}</linearGradient></defs><path fill="url(#${id}a)" d="${half}"/><path fill="url(#${id}b)" transform="rotate(180 599.5 432)" d="${half}"/>`;
