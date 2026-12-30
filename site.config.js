@@ -8,5 +8,5 @@ export default {
   email: '',
   github: 'https://github.com/Orbis-HQ',
   issues: 'https://github.com/Orbis-HQ/Orbis-HQ.github.io/issues/new',
-  description: 'Orbis builds software products for B2B companies, and designs and runs the cloud infrastructure behind them.'
+  description: 'Orbis builds custom software and ready-made products for the core operations of B2B companies.'
 };

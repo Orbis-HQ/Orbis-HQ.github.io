@@ -28,14 +28,23 @@ if (story && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
 }
 
-// Contact form: prepares an email, or a GitHub issue while no email address is set.
-const form = document.getElementById('contact');
+// Enquiry forms: prepare an email, or a GitHub issue while no email address is set.
+const form = document.querySelector('.enquiry');
 if (form) {
-  const wanted = new URLSearchParams(location.search).get('topic');
-  if (wanted && [...form.topic.options].some(o => o.value === wanted)) form.topic.value = wanted;
+  const wanted = new URLSearchParams(location.search).get('topic'), needs = [...form.querySelectorAll('[name=need]')], which = form.querySelector('.which');
+  if (wanted && form.topic && [...form.topic.options].some(o => o.value === wanted)) form.topic.value = wanted;
+  const check = () => {
+    if (!needs.length) return;
+    needs[0].setCustomValidity(needs.some(n => n.checked) ? '' : 'Choose at least one option.');
+    which.hidden = !needs.some(n => n.checked && n.value === 'Change an Orbis product');
+  };
+  needs.forEach(n => n.addEventListener('change', check)); addEventListener('pageshow', check); check();
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const v = Object.fromEntries(new FormData(form)), title = `${v.topic}: ${v.company || v.name}`, text = `${v.message}\n\n${v.name}${v.company ? `\n${v.company}` : ''}`;
+    const v = Object.fromEntries(new FormData(form)), picked = needs.filter(n => n.checked).map(n => n.value);
+    const facts = picked.length ? [['Needs', picked.join(', ')], ['Product', which.hidden ? '' : v.which], ['Uses today', v.uses], ['When', v.when]] : [];
+    const title = `${picked.length ? 'Custom request' : v.topic}: ${v.company || v.name}`;
+    const text = [facts.filter(f => f[1]).map(f => f.join(': ')).join('\n'), v.message, [v.name, v.company, v.phone].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
     const q = o => Object.entries(o).map(([k, x]) => `${k}=${encodeURIComponent(x)}`).join('&');
     location.href = form.dataset.email ? `mailto:${form.dataset.email}?${q({ subject: title, body: text })}` : `${form.dataset.issues}?${q({ title, body: text })}`;
   });

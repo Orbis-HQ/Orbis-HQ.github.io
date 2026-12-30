@@ -43,9 +43,9 @@ ${body}
 </main>
 <footer><div class="wrap">
 <div class="cols">
-<div>${logo('f')}<p>Software products and cloud infrastructure for B2B companies.</p></div>
+<div>${logo('f')}<p>Custom software and ready-made products for B2B companies.</p></div>
 <div><h2>Products</h2>${products.map(p => `<a href="/products/${p.slug}/">${p.name}</a>`).join('')}</div>
-<div><h2>Services</h2><a href="/services/">All services</a><a href="/cloud/">Cloud infrastructure</a><a href="/services/#custom-software">Custom software</a><a href="/services/#integration">Systems integration</a></div>
+<div><h2>Services</h2><a href="/services/">All services</a><a href="/cloud/">Cloud infrastructure</a><a href="/#custom">Request custom software</a><a href="/services/#integration">Systems integration</a></div>
 <div><h2>Orbis</h2><a href="/company/">Company</a><a href="/contact/">Contact</a><a href="${site.github}" rel="noopener">GitHub</a></div>
 </div>
 <p class="fine">Product pictures are illustrations made with fictional sample data. Photos are stock images. This site sets no cookies and does not track visitors. © ${new Date().getFullYear()} Orbis.</p>

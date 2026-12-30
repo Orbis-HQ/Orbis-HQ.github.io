@@ -6,6 +6,15 @@ export const services = [
   { id: 'data', name: 'Data and reporting', text: 'Bring scattered records into one reliable place, and turn them into reports people can act on.' },
   { id: 'support', name: 'Support and maintenance', text: 'Updates, fixes and improvements after launch, for software we built and for systems you already have.' }
 ];
+// The choices in the "Need something of your own?" form on the home page. The first four are also services above.
+export const needs = [
+  ['Custom B2B software', 'A new tool or portal for your team'],
+  ['Systems integration', 'Make the software you have share data'],
+  ['Cloud infrastructure', 'Move, host or look after your systems'],
+  ['Process automation', 'Take repeated work off your team'],
+  ['Change an Orbis product', 'One of our apps, adapted to you'],
+  ['Not sure yet', 'Describe the problem and we will advise']
+];
 export const cloud = [
   { name: 'Hosting', text: 'Servers, containers and databases sized to your real load, on a major public cloud or your own hardware.' },
   { name: 'Migration', text: 'Move from an office server or an ageing host in planned stages, with a way back at each one.' },

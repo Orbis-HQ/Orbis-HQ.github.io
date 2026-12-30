@@ -36,7 +36,7 @@ export default [
     intro: 'Records supplier price changes and shows which selling rates, quotes and orders still depend on the old cost.',
     for: 'For the people who maintain prices, and the manager who approves new costs and rates.',
     example: { figure: '9.09% to −1.82%', text: 'What happened to one customer’s margin in our sample data when the supplier’s rate rose 12% and the selling rate stayed where it was.' },
-    steps: [['Import items and rates', 'Your item list with costs, and your current selling rates.'], ['Import the supplier circular', 'Only changed rates are recorded. New codes are mapped once.'], ['Review the impact', 'See margin before and after, for rates and for open orders.'], ['Approve and update', 'Export the approved rates and enter them in your billing software.']],
+    steps: [['Import items and rates', 'Your item list with costs, and your current selling rates.'], ['Import the supplier circular', 'Changed rates wait for approval. New codes are mapped once.'], ['Review the impact', 'See margin before and after, for rates and for open orders.'], ['Approve and update', 'Export the approved rates and enter them in your billing software.']],
     does: ['Suggests the rate that keeps the same margin', 'Finds open quotes and orders at old rates', 'Handles start dates in the past and future', 'Keeps a log of who approved what'],
     not: 'It does not set prices by itself or change your billing software. A person proposes each rate and an approver approves it.'
   },

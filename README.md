@@ -25,12 +25,12 @@ The address is https://orbis-hq.github.io. For your own domain, add it under **S
 |---|---|
 | Contact email, address of the site | `site.config.js` |
 | Product text | `src/content/products.js` |
-| Services, cloud services, how we work | `src/content/services.js` |
+| Services, cloud services, how we work, the choices in the custom request form | `src/content/services.js` |
 | Page layouts | `src/pages/` |
 | Header, footer | `src/layout.js` |
 | Colours, type, spacing | `src/assets/site.css` |
 
-**Set the contact email first.** While `email` in `site.config.js` is empty, the contact form opens a public GitHub issue.
+**Set the contact email first.** While `email` in `site.config.js` is empty, both forms (Contact, and "Need something of your own?" on the home page) open a public GitHub issue.
 
 ## Pictures
 
