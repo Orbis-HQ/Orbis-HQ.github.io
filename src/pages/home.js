@@ -1,9 +1,10 @@
-import products from '../content/products.js';
+import suites from '../content/suites.js';
 import { cloud } from '../content/services.js';
-import { pic } from '../layout.js';
+import { esc, pic } from '../layout.js';
 import { closing, custom } from './parts.js';
 
-const tile = (p, i) => `<article class="tile${i === 0 ? ' wide' : ''}"><div><h3>${p.name}</h3><p>${p.line}</p><a class="more" href="/products/${p.slug}/" aria-label="Learn more about ${p.name}">Learn more</a></div>${pic(p.img, `Laptop showing ${p.name}`, [1500, 1150], { sizes: i ? '(min-width:760px) 45vw, 92vw' : '(min-width:760px) 60vw, 92vw' })}</article>`;
+const wide = i => i === 0 || i === suites.length - 1;
+const tile = (p, i) => `<article class="tile${wide(i) ? ' wide' : ''}"><div><h3>${esc(p.name)}</h3><p>${p.line}</p><a class="more" href="/products/#${p.id}" aria-label="Learn more about ${esc(p.name)}">Learn more</a></div>${pic(p.img, `Laptop showing ${p.apps[0].name}`, [1500, 1150], { sizes: wide(i) ? '(min-width:760px) 60vw, 92vw' : '(min-width:760px) 45vw, 92vw' })}</article>`;
 
 export default {
   path: '/', title: 'Software and cloud for B2B companies',
@@ -23,8 +24,8 @@ ${custom()}
 <div><h2>Together, one Orbis.</h2><p>The team that understands your problem also builds and operates the answer.</p></div>
 </div></div></section>
 
-<section class="band"><div class="wrap"><h2>The products</h2><p class="lead">Each one takes a single expensive problem and handles it properly.</p>
-<div class="tiles">${products.map(tile).join('')}</div></div></section>
+<section class="band"><div class="wrap"><h2>The products</h2><p class="lead">Four ways to stop losing money between the quote and the payment.</p>
+<div class="tiles">${suites.map(tile).join('')}</div></div></section>
 
 <section class="night"><div class="wrap"><h2>Cloud, ready when you are.</h2><p class="lead">We design, move and run the infrastructure behind your business, so your team can get on with its own work.</p><p class="acts"><a class="btn light" href="/cloud/">Explore cloud services</a></p></div>
 ${pic('cloud', 'A server hall lit in crimson and blue', [2600, 1300], { widths: [1000, 2600] })}

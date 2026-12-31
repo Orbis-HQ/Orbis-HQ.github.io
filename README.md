@@ -24,7 +24,8 @@ The address is https://orbis-hq.github.io. For your own domain, add it under **S
 | To change | Edit |
 |---|---|
 | Contact email, address of the site | `site.config.js` |
-| Product text | `src/content/products.js` |
+| The four product titles and which apps deliver each one | `src/content/suites.js` |
+| App page text | `src/content/products.js` |
 | Services, cloud services, how we work, the choices in the custom request form | `src/content/services.js` |
 | Page layouts | `src/pages/` |
 | Header, footer | `src/layout.js` |

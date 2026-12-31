@@ -1,5 +1,6 @@
 import site from '../../site.config.js';
 import products from '../content/products.js';
+import suites from '../content/suites.js';
 import { pic, esc } from '../layout.js';
 import { steps, needs } from '../content/services.js';
 
@@ -15,7 +16,7 @@ export const custom = () => `
 <section class="band white" id="custom"><div class="wrap contact"><div><h2>Need something of your own?</h2><p class="lead">When no product fits, we build one that does. We start with your files and your exceptions, agree a written scope, and deliver in pieces you can use.</p><p><a class="more" href="/services/">See all services</a></p>${pic('team', 'Colleagues discussing a project around a table', [960, 640], { widths: [960], sizes: '(min-width:860px) 45vw, 92vw' })}</div>
 <form class="enquiry" ${target}>
 <fieldset><legend>What do you need?</legend><p class="hint">Choose one or more.</p><div class="choices">${needs.map(([n, t]) => `<label><input type="checkbox" name="need" value="${esc(n)}"><span><b>${n}</b>${t}</span></label>`).join('')}</div></fieldset>
-<div class="which" hidden><label for="which">Which product?</label><select id="which" name="which">${options(products.map(p => p.name))}</select></div>
+<div class="which" hidden><label for="which">Which product?</label><select id="which" name="which">${options([...suites, ...products].map(p => p.name))}</select></div>
 <label for="message">What should it do for you?</label><textarea id="message" name="message" rows="5" maxlength="1200" placeholder="For example: we copy 40 orders a day from email into Tally." required></textarea>
 <label for="uses">Software you use today <small>(optional)</small></label><input id="uses" name="uses" maxlength="150" placeholder="Tally, Excel, SAP">
 <label for="when">When do you need it?</label><select id="when" name="when">${options(['As soon as possible', 'In 1 to 3 months', 'Later', 'Just exploring'])}</select>

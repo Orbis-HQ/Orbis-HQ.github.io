@@ -1,5 +1,5 @@
 import site from '../site.config.js';
-import products from './content/products.js';
+import suites from './content/suites.js';
 import { mark } from './logo.js';
 import { word } from './wordmark.js';
 
@@ -44,7 +44,7 @@ ${body}
 <footer><div class="wrap">
 <div class="cols">
 <div>${logo('f')}<p>Custom software and ready-made products for B2B companies.</p></div>
-<div><h2>Products</h2>${products.map(p => `<a href="/products/${p.slug}/">${p.name}</a>`).join('')}</div>
+<div><h2>Products</h2>${suites.map(s => `<a href="/products/#${s.id}">${esc(s.name)}</a>`).join('')}</div>
 <div><h2>Services</h2><a href="/services/">All services</a><a href="/cloud/">Cloud infrastructure</a><a href="/#custom">Request custom software</a><a href="/services/#integration">Systems integration</a></div>
 <div><h2>Orbis</h2><a href="/company/">Company</a><a href="/contact/">Contact</a><a href="${site.github}" rel="noopener">GitHub</a></div>
 </div>

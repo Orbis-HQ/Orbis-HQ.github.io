@@ -1,10 +1,11 @@
 import site from '../../site.config.js';
 import products from '../content/products.js';
+import suites from '../content/suites.js';
 import { services, cloud } from '../content/services.js';
 import { pic, esc } from '../layout.js';
 import { closing, process, send, target } from './parts.js';
 
-const topics = [...products.map(p => p.name), 'Product demo', ...services.map(s => s.name), 'Something else'];
+const topics = [...suites.map(s => s.name), ...products.map(p => p.name), 'Product demo', ...services.map(s => s.name), 'Something else'];
 const mail = site.email !== '';
 
 export default [
